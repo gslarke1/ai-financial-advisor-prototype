@@ -1,3 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Voice AI Financial Advisor (MVP)</title>
+	<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+	<div class="app">
+		<header class="header">
+			<h1>AI Financial Advisor</h1>
+			<p class="subtitle">Speak naturally. Get short, clear insights.</p>
+		</header>
+
+		<section class="config">
+			<label for="apiKey" class="label">OpenAI API Key</label>
+			<div class="api-key-row">
+				<input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+				<button id="saveKeyBtn" class="btn">Save</button>
+			</div>
+			<p class="hint">Stored locally in your browser for this demo. Never share your key.</p>
+		</section>
+
+		<section class="controls">
+			<button id="micBtn" class="mic-btn" aria-pressed="false">
+				<span class="mic-icon" aria-hidden="true">🎤</span>
+				<span class="mic-label">Start</span>
+			</button>
+			<div id="status" class="status">Idle</div>
+		</section>
+
+		<section class="output">
+			<div class="card">
+				<h2 class="card-title">You said</h2>
+				<div id="userTranscript" class="text-output" aria-live="polite"></div>
+			</div>
+			<div class="card">
+				<h2 class="card-title">Assistant</h2>
+				<div id="aiResponse" class="text-output" aria-live="polite"></div>
+			</div>
+		</section>
+
+		<audio id="ttsAudio" preload="auto"></audio>
+	</div>
+
+	<script defer src="./config.js"></script>
+	<script defer src="./openai.js"></script>
+	<script defer src="./speechOutput.js"></script>
+	<script defer src="./app.js"></script>
+</body>
+</html>
 
 <!DOCTYPE html>
 <html lang="en">
